@@ -1,0 +1,44 @@
+=====String=====
+是什么，有什么用？
+    String代表字符串，它的对象可以封装字符串数据，并提供了很多方法完成对字符串的处理。
+
+
+
+
+----创建字符串对象----
+1.方式一：java中所有字符串文字都为此类对象。
+        String s1 = "hello world";
+2.方式二：调用String的构造器初始化字符数按对象。
+        String s2 = new String("hello world");
+        String s3 = new String(char[] value); //字符数组转为字符串。
+        String s4 = new String(byte[] bytes); //字节数组转为字符串。（97字节 == ”a“）
+3.以“”方式写出的字符串对象，会存到堆内存中的字符串常量池中，且相同的字符串只储存一份；
+  通过new方式创建字符串对象，每new一次的会产生一个新的对象放在堆内存中。
+
+
+
+
+----String类提供的方法----
+    a.public int length();
+      返回字符串的长度。
+    b.public char charAt(int index);
+      返回指定索引处的字符。
+    c.public char[] toCharArray();
+      将此字符串转换为新的字符数组。
+    d.public boolean equals(Object obj);（字符串中重写了equals方法可以比较内容）
+      比较字符串的内容是否相同。
+    e.public boolean equalsIgnoreCase(String anotherString);
+      比较字符串的内容是否相同，忽略大小写。
+    f.public String substring(int beginIndex, int endIndex);
+      返回一个新的字符串，它是此字符串的从beginIndex开始到endIndex结束的子字符串。
+    g.public String substring(int beginIndex);
+      返回一个新的字符串，它是此字符串的从beginIndex开始到末尾的子字符串。
+    h.public String replace(char oldChar, char newChar);
+      替换字符串中的所有出现的老字符为新字符。
+    i.public boolean contains(CharSequence s);
+      判断字符串中是否包含某个特定字符。
+    j.public boolean startsWith(String prefix);
+      判断字符串是否以某个字符串开头。
+    k.public String split(String regex);
+      把字符串按照某个字符串内容分割，并返回字符串数组回来。
+

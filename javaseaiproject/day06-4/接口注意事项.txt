@@ -1,0 +1,39 @@
+1.接口与接口可以多继承，一个接口可以继承多个接口。
+===类与类：单继承。
+===类与接口：多实现。
+===接口与接口：多继承。
+
+
+2.一个接口继承多个接口，如果多个接口中存在方法签名冲突，则此时不支持多继承，也不支持多实现。
+interface A{
+    void show();
+}
+interface B{
+    String show();
+}
+interface C implements A,B{
+}
+
+
+3.一个类继承了父类，又同时实现了接口，如果夫类和接口中有同名的方法，实现类会优先用父类的。
+interface A{
+    default void show(){
+    XXX;
+    }
+}
+Class B{
+    public void show(){
+    XXX;
+    }
+}
+Class C implements A extends B{
+----创建C对象c时，c.show（）用的B的。
+====解决：
+    public void go(){
+        show();   //父类的。
+        super.show();    //父类的。
+        A.super.show();    //接口A的；把A当作父类掉其show方法。
+}
+
+
+4.一个类实现了多个接口，如果多个接口中存在同名的方法，可以不冲突，这个类重写方法即可。

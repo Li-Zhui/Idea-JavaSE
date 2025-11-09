@@ -1,0 +1,38 @@
+=====ArrayList集合=====
+1.什么是集合？
+集合是一种容器，用来装数据的，类似于数组。
+2.为什么有集合？
+集合提供了一种更好的存储方式，因为数组的长度是固定的，而集合的长度是可变的，并且功能更丰富，开发中用的更多。
+
+
+
+
+----创建对象----
+public ArrayList()  创建一个空的集合对象。
+
+
+
+
+----ArrayList的常用方法----
+1.增删改查
+a.增：
+public boolean add(E e)
+在尾部添加元素。
+public void add(int index,E element)
+在指定位置添加元素
+。
+b.删：
+public E remove(int index)
+根据索引删除。
+public boolean remove(Object o)
+根据元素删除。
+
+c.改：
+public E set(int index,E element)
+替换索引处元素。
+
+d.查：
+public E get(int index)
+根据索引获取元素。
+public int size()
+获取集合的长度。

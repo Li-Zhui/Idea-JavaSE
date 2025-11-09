@@ -1,0 +1,56 @@
+=====泛型支持的类型=====
+    1.支持的类型：
+        泛型不支持基本数据类型，只能支持对象类型（引用数据类型）。
+    2.原因：
+        泛型在编译时通过类型擦除实现，运行时替换为Object，
+        而基本数据类型不是对象，无法继承Object。
+    3.泛型擦除：
+        泛型工作在编译阶段，等编译后泛型就没用了，所以泛型在比那以后都会被擦除。
+    4.解决：
+    -----包装类-----
+    基本数据类型     对应的包装类（引用数据类型）
+    byte           Byte
+    short          Short
+    int            Integer
+    long           Long
+    char           Character
+    float          Float
+    double         Double
+    boolean        Boolean
+
+
+
+    一、把基本数据类型变为包装类对象
+        1.手动装箱：
+            Integer i = new Integer(100);  （过时）
+            或者
+            Integer.valueOf(100);   （推荐：valueOf 方法已经封装好了 -128 ~ 127 的对象,这个范围内不需要new新对象都是已经缓存好了的）
+        2.自动装箱：
+            基本数据类型的数据可以直接变为包装对象的数据，不用额外做多余的事情。
+            Integer i = 100;
+        3.自动拆箱：
+            把包装类型的对象直接给基本数据类型的数据。
+            ArrayList<Integer> list = new ArrayList<>();
+            list.add(123);
+
+
+
+    二、包装类具备的功能
+        1.可以把基本数据类型的数据转换为字符串类型。
+            public static String toString(double d)
+            public String toString()
+
+            int i = 23;
+            String j = Integer.toString(i);    //"123"
+        -----但在java中任意内容加字符串都是字符串-----
+            String j1 = 123 + "";    //"123"
+
+
+        2.可以把字符串类型的数据转换成数值本身对应的真实数据类型。（很有用）
+            public static int parseInt(String s)
+            public static Integer value(String s)
+
+            String str = "98";
+            int j2 = Integer.parseInt(str);    //98
+        -----实际上有一个叫做valueOf的方法可以转成整形-----
+            int j2 = Integer.valueOf(str);    //98
